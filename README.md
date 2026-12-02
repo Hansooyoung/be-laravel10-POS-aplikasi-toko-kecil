@@ -1,27 +1,34 @@
-# Backend Aplikasi Kasir Toko Kecil (Laravel 10)
+# Small Retail POS Backend (Laravel 10)
 
-Backend API berbasis **Laravel 10** untuk aplikasi kasir (*Point of Sale*) dan pencatatan operasional toko skala kecil. Repositori ini merupakan pasangan backend dari antarmuka web [`fe-vuejs-aplikasi-supermarket`](https://github.com/Hansooyoung/fe-vuejs-aplikasi-supermarket).
+A **Laravel 10** REST API backend for small retail Point of Sale (POS) operations, inventory tracking, and reporting. Paired with the Vue.js frontend in [`fe-vuejs-aplikasi-supermarket`](https://github.com/Hansooyoung/fe-vuejs-aplikasi-supermarket).
 
-## Fitur Utama
+## Key Features
 
-- **Autentikasi & Hak Akses Peran:** Mendukung pembagian peran (*super, admin, operator, kasir/user,* dan *member*).
-- **Master Data Toko:** Pengelolaan data barang, kategori, satuan, vendor, diskon, voucher, dan member.
-- **Transaksi & Pengajuan:** Pencatatan penjualan, pembelian stok, pengajuan barang, riwayat transaksi, dan riwayat aktivitas.
-- **Absensi & Laporan:** Pencatatan absensi karyawan, laporan penjualan/pembelian, ekspor data ke Excel/PDF, serta fitur cetak struk.
+- **Role-Based Authentication:** JWT authentication with separate route groups for `super`, `admin`, `operator`, `user` (cashier), and `member` roles.
+- **Store Master Data:** Endpoints for products (`barang`), categories, units, vendors, discounts, vouchers, and members.
+- **Sales, Purchasing & Requests:** Transaction recording for sales (`penjualan`), stock purchases (`pembelian`), item requests (`pengajuan`), and activity logs.
+- **Attendance, Exports & Receipts:** Staff attendance tracking, sales/purchase report exports (Excel/PDF), and thermal receipt printing hooks (`mike42/escpos-php`).
 
-## Cara Menjalankan
+## Quick Start
 
 ```bash
-# 1. Pasang dependensi PHP
+# 1. Install PHP dependencies
 composer install
 
-# 2. Salin konfigurasi lingkungan & buat key aplikasi
+# 2. Configure environment and app key
 cp .env.example .env
 php artisan key:generate
 
-# 3. Sesuaikan koneksi database di .env, lalu jalankan migrasi
+# 3. Update database settings in .env, then run migrations
 php artisan migrate
 
-# 4. Jalankan server lokal
+# 4. Start the local server
 php artisan serve
 ```
+
+<details>
+<summary>Ringkasan Bahasa Indonesia</summary>
+
+Backend API Laravel 10 untuk aplikasi kasir (POS) toko kecil—mencakup autentikasi multi-peran, master data toko, transaksi penjualan/pembelian, absensi, ekspor laporan Excel/PDF, dan cetak struk. Pasangan dari frontend [`fe-vuejs-aplikasi-supermarket`](https://github.com/Hansooyoung/fe-vuejs-aplikasi-supermarket).
+
+</details>
